@@ -211,7 +211,7 @@ class Integrating():
                 for detector in self.yaml['int_detectors']:
                     det = getattr(self,detector)
                     expected_count = st.mode(det.count, keepdims=False)[0] 
-                    hrencoder = getattr(det,'mono_encoder')/expected_count #getattr(det,'count')
+                    hrencoder = getattr(det,'mono_encoder')/expected_count #getattr(det,'count') #
                     setattr(det, 'mono', hrencoder)
             else:
                 for detector in self.yaml['int_detectors']: 
@@ -226,7 +226,7 @@ class Integrating():
                         for detector in self.yaml['int_detectors']: 
                             det = getattr(self,detector)
                             expected_count = st.mode(det.count, keepdims=False)[0] 
-                            hrencoder = getattr(det,'mono_encoder')/expected_count #getattr(det,'count')
+                            hrencoder = getattr(det,'mono_encoder')/expected_count #getattr(det,'count') #
                             setattr(det, 'mono', hrencoder)
                     else:
                         #for integrating detectors, the mono encoder value is the sum over all shots
@@ -241,7 +241,7 @@ class Integrating():
                         elif self.scantype=='mono':
                             #FIXME: how do I here pull the scanvar 
                             expected_count = st.mode(det.count, keepdims=False)[0] 
-                            hrencoder = getattr(det,'mono_encoder')/expected_count #getattr(det,'count')
+                            hrencoder = getattr(det,'mono_encoder')/expected_count #getattr(det,'count') #
                             tmp = np.polyval(mono_calib,hrencoder)
                             premirror = get_premirror_pitch(self.epics['MONO_premirror_pitch'])
                             mono = mono_energy(tmp,premirror)

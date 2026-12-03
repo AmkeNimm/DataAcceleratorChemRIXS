@@ -107,10 +107,13 @@ def normalise(dat, I0):
     # I0.compute_chunk_sizes()
     if dat.ndim == 1:
         norm = dat/I0
+        # norm_std = std/I0
     elif dat.ndim == 2:
         norm = dat/I0[:,np.newaxis]
+        # norm_std = std/I0[:,np.newaxis]
     elif dat.ndim == 3:
         norm = dat/I0[:,np.newaxis,np.newaxis]
+        # norm_std = std/I0[:,np.newaxis,np.newaxis]
     else:
         raise ValueError('Dimension do not match for normalising detector')
     return norm

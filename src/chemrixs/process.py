@@ -268,7 +268,7 @@ class Reduced():
                 self.bg.svls = np.asarray(self.bg.file['axis_svls'])
                 if self.data.integrating.axis_svls.full_area.ndim == 2:
                     svls_background_subtracted = self.data.integrating.axis_svls.full_area-self.bg.svls[np.newaxis,:]
-                    svls_proc = np.flip(svls_background_subtracted,1)
+                    # svls_proc = np.flip(svls_background_subtracted,1)
                 elif self.data.integrating.axis_svls.full_area.ndim == 3:
                     svls_proc = self.data.integrating.axis_svls.full_area-self.bg.svls[np.newaxis,:,:]
                

@@ -1,0 +1,104 @@
+import dask.array as da
+
+ds = self.grp[data_set]
+
+chunk0 = 1000
+
+chunks = (chunk0,) + ds.shape[1:]
+
+dat = da.from_array(
+    ds,
+    chunks=chunks,
+    shape=ds.shape,
+    dtype=ds.dtype
+)
+
+
+chunk0 = min(1000, ds.shape[0])
+chunks = (chunk0,) + ds.shape[1:]
+
+
+
+## Chunking along all large axes:
+import dask.array as da
+
+MAX_CHUNK = 1000
+
+ds = self.grp[data_set]
+
+chunks = tuple(
+    min(MAX_CHUNK, dim)
+    for dim in ds.shape
+)
+
+dat = da.from_array(
+    ds,
+    chunks=chunks,
+    shape=ds.shape,
+    dtype=ds.dtype
+)
+
+'''This will chunk all large axes, not just axis 0.
+That’s good for:
+reductions
+elementwise ops
+memory control
+But it can be bad if:
+you do lots of slicing along non-zero axes
+HDF5 chunking doesn’t match
+If most of your workflows are:
+“iterate over axis 0, treat others as features”
+Then chunking only axis 0 is often faster.
+A common compromise:'''
+
+##DASK binning
+import dask.array as da
+
+bin_idx = da.digitize(bin_axis, bin_edges) - 1
+
+count = da.bincount(bin_idx, minlength=nbins)
+sum_  = da.bincount(bin_idx, weights=data, minlength=nbins)
+sum2 = da.bincount(bin_idx, weights=data**2, minlength=nbins)
+
+#NDim alternative:
+count = np.bincount(bin_idx, minlength=nbins)
+
+sum_  = np.zeros((nbins, ndet))
+sum2 = np.zeros((nbins, ndet))
+
+for j in range(ndet):  # small loop, cheap
+    sum_[:, j]  = np.bincount(bin_idx, weights=data[:, j], minlength=nbins)
+    sum2[:, j] = np.bincount(bin_idx, weights=data[:, j]**2, minlength=nbins)
+
+def bin_block(data_block, bin_idx_block, nbins):
+    out = np.zeros((nbins,) + data_block.shape[1:])
+    np.add.at(out, bin_idx_block, data_block)
+    return out
+
+https://stackoverflow.com/questions/19201972/can-numpy-bincount-work-with-2d-arrays#62160417
+
+#XARRAY BININF
+da.groupby_bins("scanvar", bin_edges).mean()
+da.groupby_bins("scanvar", bin_edges).std()
+
+
+##NUMPY
+count = np.bincount(bin_idx, minlength=nbins)
+
+sum_  = np.zeros((nbins, ndet))
+sum2 = np.zeros((nbins, ndet))
+
+for j in range(ndet):  # small loop, cheap
+    sum_[:, j]  = np.bincount(bin_idx, weights=data[:, j], minlength=nbins)
+    sum2[:, j] = np.bincount(bin_idx, weights=data[:, j]**2, minlength=nbins)
+
+mean = sum_ / count[:, None]
+std  = np.sqrt(sum2 / count[:, None] - mean**2)
+
+
+##
+bin_idx = np.digitize(bin_axis, bin_edges) - 1
+
+out = np.zeros((nbins, data.shape[1]))
+
+np.add.at(out, bin_idx, data)
