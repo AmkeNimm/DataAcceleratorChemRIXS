@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Nimmrich
+    given-names: Amke
+  - family-names: Hazelton
+    given-names: Bryna  
+  - family-names: Yang
+    given-names: Zhaoyuan
+title: "ChemRIXS Online Analysis Tools"
+version: 1.0
+date-released: 2026-08-11
