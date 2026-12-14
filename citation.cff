@@ -7,6 +7,9 @@ authors:
     given-names: Bryna  
   - family-names: Yang
     given-names: Zhaoyuan
+#identifiers:
+#  - type: doi
+#    value: 10.5281/zenodo.1234
 title: "ChemRIXS Online Analysis Tools"
 version: 1.0
 date-released: 2026-08-11
